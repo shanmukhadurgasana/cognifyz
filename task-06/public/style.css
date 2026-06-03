@@ -1,0 +1,68 @@
+body{
+    background:
+    linear-gradient(
+    135deg,
+    #00d2ff,
+    #3a47d5,
+    #ff00c8);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+}
+.glass-card{
+    width:450px;
+    padding:40px;
+    border-radius:25px;
+    background:
+    rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    box-shadow:
+    0 0 30px rgba(0,0,0,0.3);
+    color:white;
+    animation:fadeIn 1s ease;
+}
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    font-weight:bold;
+}
+.form-control{
+    margin-bottom:20px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+}
+.btn{
+    width:170px;
+    margin-bottom:15px;
+    padding:11px;
+    border:none;
+    border-radius:12px;
+    transition:0.4s;
+}
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:
+    0 0 20px white;
+}
+.task{
+    background:
+    rgba(255,255,255,0.1);
+    padding:15px;
+    border-radius:12px;
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+}
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

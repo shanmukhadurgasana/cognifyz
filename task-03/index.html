@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Responsive Website</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+    body{
+      font-family:Arial, sans-serif;
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+    .navbar{
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+      padding:15px 0;
+      transition:0.4s;
+    }
+    .navbar-brand{
+      font-size:28px;
+      font-weight:bold;
+      color:#00d9ff !important;
+    }
+    .nav-link{
+      color:white !important;
+      margin-left:20px;
+      transition:0.3s;
+      position:relative;
+    }
+    .nav-link::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#00d9ff;
+      transition:0.4s;
+    }
+    .nav-link:hover::after{
+      width:100%;
+    }
+    .nav-link:hover{
+      color:#00d9ff !important;
+      transform:translateY(-2px);
+    }
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+    }
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(0,217,255,0.1);
+      animation:float 8s infinite ease-in-out;
+    }
+    .circle1{
+      width:300px;
+      height:300px;
+      top:10%;
+      left:5%;
+    }
+    .circle2{
+      width:200px;
+      height:200px;
+      bottom:10%;
+      right:10%;
+      animation-delay:2s;
+    }
+    .circle3{
+      width:150px;
+      height:150px;
+      top:50%;
+      right:30%;
+      animation-delay:4s;
+    }
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-40px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+    .hero-content{
+      z-index:2;
+      animation:fadeIn 2s ease;
+    }
+    .hero h1{
+      font-size:70px;
+      font-weight:bold;
+      background:linear-gradient(to right,#00d9ff,#ff00c8);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .hero p{
+      font-size:22px;
+      margin-top:20px;
+      color:#cbd5e1;
+    }
+    .hero-btn{
+      margin-top:30px;
+      padding:15px 40px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(to right,#00d9ff,#ff00c8);
+      color:white;
+      font-size:18px;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,217,255,0.4);
+    }
+    .hero-btn:hover{
+      transform:scale(1.1);
+      box-shadow:0 0 40px rgba(255,0,200,0.7);
+    }
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+    .section-title h2{
+      font-size:50px;
+      font-weight:bold;
+      background:linear-gradient(to right,#00d9ff,#ff00c8);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .services{
+      padding:100px 0;
+      background:#111827;
+    }
+    .service-card{
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:25px;
+      transition:0.5s;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .service-card::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:-100%;
+      left:0;
+      background:linear-gradient(rgba(0,217,255,0.3),transparent);
+      transition:0.5s;
+    }
+    .service-card:hover::before{
+      top:0;
+    }
+    .service-card:hover{
+      transform:translateY(-15px) scale(1.03);
+      box-shadow:0 20px 40px rgba(0,217,255,0.3);
+    }
+    .service-card i{
+      font-size:50px;
+      margin-bottom:20px;
+      color:#00d9ff;
+    }
+    .service-card h3{
+      margin-bottom:20px;
+    }
+    .gallery{
+      padding:100px 0;
+      background:#0f172a;
+    }
+    .gallery img{
+      width:100%;
+      border-radius:20px;
+      transition:0.5s;
+    }
+    .gallery .img-box{
+      overflow:hidden;
+      border-radius:20px;
+      margin-bottom:30px;
+    }
+    .gallery img:hover{
+      transform:scale(1.15) rotate(3deg);
+    }
+    .counter-section{
+      padding:100px 0;
+      background:linear-gradient(135deg,#00d9ff,#ff00c8);
+      text-align:center;
+    }
+    .counter-box{
+      padding:20px;
+    }
+    .counter-box h1{
+      font-size:60px;
+      font-weight:bold;
+    }
+    .contact{
+      padding:100px 0;
+      background:#111827;
+    }
+    .contact-form{
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+    }
+    .form-control{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      padding:15px;
+      margin-bottom:20px;
+    }
+    .form-control:focus{
+      background:transparent;
+      color:white;
+      box-shadow:none;
+      border-color:#00d9ff;
+    }
+    footer{
+      background:black;
+      text-align:center;
+      padding:20px;
+    }
+    .social-icons i{
+      font-size:22px;
+      margin:10px;
+      transition:0.4s;
+      cursor:pointer;
+    }
+    .social-icons i:hover{
+      color:#00d9ff;
+      transform:translateY(-5px) scale(1.2);
+    }
+    @media(max-width:768px){
+      .hero h1{
+        font-size:45px;
+      }
+      .hero p{
+        font-size:18px;
+      }
+      .section-title h2{
+        font-size:35px;
+      }
+      .service-card{
+        margin-bottom:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">FutureX</a>
+      <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+    <div class="hero-content">
+      <h1>Modern Creative Website</h1>
+      <p>Advanced CSS Animations, Glassmorphism, Responsive Design & Beautiful UI</p>
+      <button class="hero-btn"> Explore More </button>
+    </div>
+  </section>
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="service-card text-center">
+            <i class="fa-solid fa-code"></i>
+            <h3>Web Development</h3>
+            <p>Build responsive modern websites with animations and advanced UI.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card text-center">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h3>App Design</h3>
+            <p>Attractive mobile app interfaces with modern user experience.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card text-center">
+            <i class="fa-solid fa-rocket"></i>
+            <h3>SEO Marketing</h3>
+            <p>Improve rankings and boost online business growth effectively.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Project Gallery</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="img-box">
+            <img src="https://picsum.photos/500/400?1">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="img-box">
+            <img src="https://picsum.photos/500/400?2">
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="img-box">
+            <img src="https://picsum.photos/500/400?3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="counter-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="counter-box">
+            <h1>250+</h1>
+            <p>Projects</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="counter-box">
+            <h1>120+</h1>
+            <p>Clients</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="counter-box">
+            <h1>15+</h1>
+            <p>Awards</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="counter-box">
+            <h1>10+</h1>
+            <p>Years</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="contact-form">
+            <input type="text" class="form-control" placeholder="Your Name" color="white">
+            <input type="email" class="form-control" placeholder="Your Email">
+            <textarea rows="5" class="form-control" placeholder="Your Message"></textarea>
+            <button class="hero-btn">
+              Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <h3>FutureX</h3>
+    <div class="social-icons">
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-linkedin"></i>
+    </div>
+    <p> © 2026 Advanced Responsive Website </p>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

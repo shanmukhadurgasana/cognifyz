@@ -1,0 +1,52 @@
+body{
+    background:linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b);
+    min-height:100vh;
+    color:white;
+    font-family:Arial;
+}
+.main-box{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+h1{
+    font-weight:bold;
+    background:linear-gradient(
+    to right,
+    #00d9ff,
+    #ff00c8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.form-control{
+    padding:15px;
+    border:none;
+}
+.task{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.4s;
+}
+.task:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,217,255,0.2);
+}
+.btn{
+    transition:0.3s;
+}
+.btn:hover{
+    transform:scale(1.05);
+}
+.task-buttons button{
+    margin-left:10px;
+}
